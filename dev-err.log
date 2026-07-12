@@ -1,0 +1,259 @@
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <ClientPageRoot Component={function HomePage} serverProvidedParams={{...}}>
+          <HomePage params={Promise} searchParams={Promise}>
+            <div className="theme-sand">
+              <div>
+              <div>
+              <svg>
+              <Preloader>
+              <CustomCursor>
+              <Header>
+              <SmoothScrollWrapper>
+                <main id="smooth-wra...">
+                  <div id="smooth-con...">
+                    <Hero>
+                    <HeroMarqueeDivider>
+                    <Founders>
+                    <Services>
+                      <section className="services-s..." id="services" aria-label="Services">
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div className="services-grid">
+                          <div className="svc-card g..." id="svc-01">
+                            <div>
+                            <div className="svc-card-body">
+                              <div>
+                              <div>
+                              <div>
+                              <h3>
+                              <div>
+                              <p>
+                              <div>
+                              <a
+                                href="#contact"
+                                className="svc-cta magnetic-item haptic-btn"
+                                aria-label="Get Web Development service"
+                                onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                               marked="1"
+                              >
+                          <div className="svc-card g..." id="svc-02">
+                            <div>
+                            <div className="svc-card-body">
+                              <div>
+                              <div>
+                              <div>
+                              <h3>
+                              <div>
+                              <p>
+                              <div>
+                              <a
+                                href="#contact"
+                                className="svc-cta magnetic-item haptic-btn"
+                                aria-label="Get SEO service"
+                                onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                               marked="1"
+                              >
+                          <div className="svc-card g..." id="svc-03">
+                            <div>
+                            <div className="svc-card-body">
+                              <div>
+                              <div>
+                              <div>
+                              <h3>
+                              <div>
+                              <p>
+                              <div>
+                              <a
+                                href="#contact"
+                                className="svc-cta magnetic-item haptic-btn"
+                                aria-label="Get Chatbot Integration service"
+                                onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                               marked="1"
+                              >
+                          ...
+                        ...
+                    <PricingPreview>
+                      <section className="pricing-pr..." id="pricing-pr..." aria-label="Pricing Pr...">
+                        <div>
+                        <div>
+                        <div className="pricing-pr...">
+                          <canvas>
+                          <div>
+                          <div className="pricing-pr..." style={{position:"...", ...}}>
+                            <div>
+                            <h2>
+                            <p>
+                            <div>
+                            <div style={{display:"flex", ...}}>
+                              <a
+                                href="/pricing"
+                                className="calc-cta pricing-preview-cta magnetic-item haptic-btn"
+                                aria-label="View full pricing configurator"
+                                onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                               marked="1"
+                              >
+                    <VelocityMarqueeDivider>
+                    <Showcase>
+                      <section className="work-section" id="work">
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div>
+                        <div ref={{current:null}} className="showcase-p..." id="showcasePa...">
+                          <div className="fs-panel" data-index="01" data-color="#2D1B22" data-glow="233,175,175" ...>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div className="panel-content">
+                              <h2>
+                              <div>
+                              <div>
+                              <div className="panel-fram...">
+                                <div>
+                                <a
+                                  href="https://self-care-dz.netlify.app/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="explore-btn magnetic-item"
+                                  aria-label="Explore SELF"
+                                  onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                  onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                                 marked="1"
+                                >
+                              ...
+                          <div className="fs-panel" data-index="02" data-color="#0A1410" data-glow="24,38,31" ...>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div className="panel-content">
+                              <h2>
+                              <div>
+                              <div>
+                              <div className="panel-fram...">
+                                <div>
+                                <a
+                                  href="https://palais-atlas-hotel.netlify.app/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="explore-btn magnetic-item"
+                                  aria-label="Explore PALAIS"
+                                  onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                  onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                                 marked="1"
+                                >
+                              ...
+                          <div className="fs-panel" data-index="03" data-color="#2D1C1B" data-glow="195,82,55" ...>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div className="panel-content">
+                              <h2>
+                              <div>
+                              <div>
+                              <div className="panel-fram...">
+                                <div>
+                                <a
+                                  href="https://cofestore.netlify.app/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="explore-btn magnetic-item"
+                                  aria-label="Explore BREW"
+                                  onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                  onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                                 marked="1"
+                                >
+                              ...
+                          <div className="fs-panel" data-index="04" data-color="#120E08" data-glow="212,175,55" ...>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div>
+                            <div className="panel-content">
+                              <h2>
+                              <div>
+                              <div>
+                              <div className="panel-fram...">
+                                <div>
+                                <a
+                                  href="https://regency-watch-store.netlify.app/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="explore-btn magnetic-item"
+                                  aria-label="Explore REGENCY"
+                                  onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                  onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                                 marked="1"
+                                >
+                              ...
+                    ...
+                      <div className="contact-co...">
+                        <div className="contact-grid">
+                          <div>
+                          <div className="contact-ri...">
+                            <div className="sentinel-v...">
+                              <div>
+                              <div>
+                              <div>
+                              <div>
+                              <div>
+                              <div>
+                              <div>
+                              <div className="sentinel-h...">
+                                <div>
+                                <div className="connection...">
+                                  <a
+                                    href="https://instagram.com/dz.palm"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="social-tag social-tag--primary magnetic-item"
+                                    onMouseMove={function useMagneticButton.useCallback[onMouseMove]}
+                                    onMouseLeave={function useMagneticButton.useCallback[onMouseLeave]}
+-                                   marked="1"
+                                  >
++                                   [ IG: @DZ.PALM ]
+                        ...
+              ...
+      ...
+ 
+[browser] THREE.WebGLProgram: Program Info Log: C:\fakepath(213,181-309): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+C:\fakepath(212,78-142): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+C:\fakepath(213,182-246): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+C:\fakepath(212,78-142): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+C:\fakepath(213,182-246): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision (components/Contact.tsx:142:44)

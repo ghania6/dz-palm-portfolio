@@ -1,0 +1,8 @@
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3456
+- PID:          8552
+- Dir:          C:\Users\Administrator\Downloads\dz-palm-portfolio-20260708T101039Z-3-001\dz-palm-portfolio
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 8552 /F to stop it.

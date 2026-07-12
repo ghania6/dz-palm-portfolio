@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="DZ PALM — Professional Portfolio" />
+  <title>DZ PALM — Coding & Culture</title>
+  <link rel="icon" href="public/assets/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@300;400;500&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="theme-sand">
+  <div class="film-grain-overlay"></div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scroll-progress"></div>
+
+  <!-- SVG FILTERS -->
+  <svg style="display: none;">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.15 0" />
+    </filter>
+    <!-- RISOGRAPH GLITCH FILTER -->
+    <filter id="risograph-glitch" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.2 0 0 0  0 0 0.8 0 0  0 0 0 3 0" in="noise"
+        result="coloredNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="coloredNoise" scale="8" xChannelSelector="R" yChannelSelector="G"
+        result="displaced" />
+      <feBlend mode="screen" in="SourceGraphic" in2="displaced" />
+    </filter>
+    <!-- PALM LIQUID RIPPLE FILTER -->
+    <filter id="palm-ripple-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence id="palmRippleTurbulence" type="turbulence" baseFrequency="0.005 0.005" numOctaves="1" seed="5"
+        result="noise" />
+      <feDisplacementMap id="palmRippleMap" in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R"
+        yChannelSelector="G" />
+    </filter>
+  </svg>
+
+
+
+  <!-- PRELOADER (System Boot Monospace) -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-grain"></div>
+    <div class="preloader-tech-grid" id="preloaderTechGrid"></div>
+    <div class="preloader-split-left" id="preloaderSplitLeft"></div>
+    <div class="preloader-split-right" id="preloaderSplitRight"></div>
+
+    <div class="preloader-grid">
+      <div class="preloader-cell pt-top-left" id="preloaderTopLeft">// SYSTEM_BOOT: INIT_SEQUENCE</div>
+      <div class="preloader-cell pt-top-right" id="preloaderTopRight">NODE_ID: ALGIERS_GLOBAL</div>
+
+      <div class="preloader-center">
+        <!-- Circular Technical Reactor Core -->
+        <div class="reactor-container">
+          <svg class="reactor-gauge" viewBox="0 0 200 200">
+            <!-- Faint outer dashed ring -->
+            <circle class="reactor-ring-outer" cx="100" cy="100" r="85" fill="none" stroke="rgba(255, 69, 0, 0.15)"
+              stroke-width="2" stroke-dasharray="6,4"></circle>
+            <!-- Glowing Vibrant Orange inner progress arc -->
+            <circle class="reactor-ring-inner" id="reactorProgress" cx="100" cy="100" r="75" fill="none"
+              stroke="#FF4500" stroke-width="4" stroke-dasharray="471.2" stroke-dashoffset="471.2"
+              stroke-linecap="round" transform="rotate(-90 100 100)"></circle>
+          </svg>
+          <div class="reactor-center-content">
+            <div class="reactor-monogram">DZ</div>
+          </div>
+        </div>
+
+        <!-- Liquid Typography PALM -->
+        <div class="liquid-typography" id="liquidPalm">
+          <span class="liquid-char" data-char="P">P</span>
+          <span class="liquid-char" data-char="A">A</span>
+          <span class="liquid-char" data-char="L">L</span>
+          <span class="liquid-char" data-char="M">M</span>
+        </div>
+
+        <div class="preloader-meta-row">
+          <div class="preloader-percentage-num" id="progressPercentage">00%</div>
+        </div>
+        <div class="preloader-subtext" id="preloaderSubtext">INITIALIZING_CORE_SERVICES...</div>
+      </div>
+
+      <div class="preloader-cell pt-bottom-left" id="preloaderBottomLeft">/* INITIALIZING DIGITAL ORGANISM */</div>
+      <div class="preloader-cell pt-bottom-right" id="preloaderBottomRight">PROD_NODE_99 // [OK]</div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR (Desktop Only) -->
+  <div class="cursor-glow desktop-only" id="cursorGlow"></div>
+  <div class="cursor-dot desktop-only" id="cursorDot"></div>
+  <div class="cursor-trail desktop-only" id="trail-1"></div>
+  <div class="cursor-trail desktop-only" id="trail-2"></div>
+  <div class="cursor-trail desktop-only" id="trail-3"></div>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay" id="noiseOverlay" aria-hidden="true"></div>
+
+  <!-- NAVIGATION (Ghost HUD Header) -->
+  <header class="header ghost-header" id="mainNav">
+    <div class="nav-logo">
+      <div class="nav-logo-wrapper magnetic-item liquid-hover">
+        <span class="nav-monogram">DZ</span>
+        <span class="nav-global-tag">GLOBAL VISION</span>
+      </div>
+      <div class="system-status">SYSTEM STATUS: ACTIVE</div>
+    </div>
+    <nav class="nav-links desktop-only" aria-label="Main Navigation">
+      <a href="#work" class="nav-link liquid-stretch-link magnetic-item" data-text="ARCHIVE">ARCHIVE</a>
+      <span class="nav-separator">|</span>
+      <a href="#about" class="nav-link liquid-stretch-link magnetic-item" data-text="LABORATORY">LABORATORY</a>
+      <span class="nav-separator">|</span>
+      <a href="#services" class="nav-link liquid-stretch-link magnetic-item" data-text="SERVICES">SERVICES</a>
+      <span class="nav-separator">|</span>
+      <a href="/pricing/" class="nav-link liquid-stretch-link magnetic-item" data-text="PRICING">PRICING</a>
+      <span class="nav-separator">|</span>
+      <a href="#contact" class="nav-link liquid-stretch-link magnetic-item" data-text="CONNECT">CONNECT</a>
+    </nav>
+    <div class="hud-status-box desktop-only magnetic-item" id="globalStatusBox">
+      <span class="digital-clock" id="globalClock">UTC 12:00:45 // 36.7538° N, 3.0588° E</span>
+      <span class="tech-separator">|</span>
+      <span class="fps-counter" id="fpsCounter">FPS: 60</span>
+      <span class="pulsating-dot"></span>
+    </div>
+    <div class="mobile-only mobile-header-btn magnetic-item" id="mobileMenuToggle">
+      <span class="pill-text">[ ≡ MENU ]</span>
+    </div>
+  </header>
+
+  <!-- FULLSCREEN MOBILE MENU OVERLAY -->
+  <nav class="fullscreen-menu" id="fullscreenMenu">
+    <div class="fs-close-btn" id="fsCloseBtn">[ X CLOSE ]</div>
+    <div class="menu-inner">
+      <a href="#work" class="fs-link scramble-text menu-link">ARCHIVE</a>
+      <a href="#about" class="fs-link scramble-text menu-link">LABORATORY</a>
+      <a href="#services" class="fs-link scramble-text menu-link">SERVICES</a>
+      <a href="/pricing/" class="fs-link scramble-text menu-link">PRICING</a>
+      <a href="#contact" class="fs-link scramble-text menu-link">CONNECT</a>
+    </div>
+  </nav>
+
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- HERO SECTION -->
+      <section class="hero section-padding" id="hero">
+        <div class="bg-code-layer code-font tech-element" aria-hidden="true" style="top: 25%; left: 5%;">const DZ_PALM =
+          {<br />&nbsp;&nbsp;type: 'Culture',<br />&nbsp;&nbsp;vision: 'Global',<br />&nbsp;&nbsp;env:
+          'Production'<br />};<br />initSystem(DZ_PALM);</div>
+        <div class="sys-log top-right tech-element">BUILD_VERSION: 1.0.24</div>
+        <!-- High-Res 3D Image Parallax (Replacing WebGL) -->
+        <div class="palm-stage" id="palmStage" aria-hidden="true">
+          <img src="palm-3d.png" id="palmImg" alt="DZ Palm 3D Graphic" class="floating-palm" />
+        </div>
+
+        <!-- Hero Typography -->
+        <div class="hero-content">
+          <div class="hero-top-text gs-reveal">ALGERIAN ROOTS / GLOBAL VISION</div>
+
+          <h1 class="hero-title">
+            <span class="title-word-dz gs-reveal scramble-text">DZ</span>
+            <span class="title-word-palm gs-reveal scramble-text palm-ripple" id="palmText">PALM</span>
+          </h1>
+
+          <div class="hero-footer-row gs-reveal">
+            <div class="hero-brutalist-badge">
+              2026<br />EDITION
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <a href="#work" class="cta-brutalist magnetic-item haptic-btn">
+                <span class="code-symbol">{</span> ENTER GALLERY ↘ <span class="code-symbol">}</span>
+              </a>
+              <a href="#" id="clientPortalBtn" class="cta-brutalist magnetic-item haptic-btn">
+                <span class="code-symbol">[</span> CLIENT_LOGIN <span class="code-symbol">]</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HERO TO FOUNDERS MARQUEE DIVIDER -->
+      <section class="hero-marquee-divider" aria-hidden="true">
+        <div class="jagged-top"></div>
+        <div class="hero-marquee-wrapper">
+          <div class="hero-marquee-item">CULTURE & CODE ✦ DIGITAL CRAFTSMANSHIP ✦ PREMIUM EXPERIENCES ✦ GLOBAL REACH
+            ✦&nbsp;</div>
+          <div class="hero-marquee-item">CULTURE & CODE ✦ DIGITAL CRAFTSMANSHIP ✦ PREMIUM EXPERIENCES ✦ GLOBAL REACH
+            ✦&nbsp;</div>
+          <div class="hero-marquee-item">CULTURE & CODE ✦ DIGITAL CRAFTSMANSHIP ✦ PREMIUM EXPERIENCES ✦ GLOBAL REACH
+            ✦&nbsp;</div>
+
+        </div>
+        <div class="jagged-bottom"></div>
+      </section>
+
+      <!-- FOUNDERS (DUUMVIRATE) SECTION -->
+      <section class="founders-section section-padding" id="founders" aria-label="Founders">
+        <div class="hud-tracker hud-top-left tech-element">
+          <div class="tracker-radar">
+            <svg viewBox="0 0 24 24" class="radar-icon">
+              <!-- Minimalist palm tree wireframe -->
+              <path d="M12 22 L12 10 M12 10 L6 4 M12 10 L18 4 M12 10 L8 8 M12 10 L16 8" stroke="currentColor"
+                fill="none" stroke-width="1" />
+            </svg>
+            <div class="signal-status"><span class="live-dot"></span> SIGNAL: STABLE</div>
+          </div>
+          <div class="tracker-info">
+            <div id="tracker-location">LOCATION: 01_ROOTS // PROTOCOL: INIT</div>
+            <div id="tracker-scroll">SCRL: 00%</div>
+          </div>
+        </div>
+        <div class="hud-coords hud-top-right tech-element editorial-serif">SYS.LOAD: OK</div>
+
+        <div class="bg-code-layer code-font tech-element" aria-hidden="true"
+          style="top: 15%; right: 5%; text-align: right;">class Founder {<br />&nbsp;&nbsp;constructor(role)
+          {<br />&nbsp;&nbsp;&nbsp;&nbsp;this.role = role;<br />&nbsp;&nbsp;&nbsp;&nbsp;this.vision =
+          Infinity;<br />&nbsp;&nbsp;}<br />}</div>
+        <!-- Kinetic Blobs -->
+        <div class="kinetic-blob blob-1"></div>
+        <div class="kinetic-blob blob-2"></div>
+        <div class="kinetic-blob blob-3"></div>
+
+        <div class="founders-grid">
+
+          <!-- Founder 01 -->
+          <div class="founder-profile profile-left gs-profile-slide-left">
+            <h2 class="founder-name magnetic-item founder-scramble parallax-layer" data-parallax="-0.05"
+              data-scramble="OWNER 01">OWNER 01</h2>
+            <div class="portrait-meta-tags tag-left">
+              <span class="meta-tag"><span class="editorial-serif">FNDR_ID:</span> <span class="tag-data">001 <span
+                    class="data-stream">101101001</span></span></span>
+              <span class="meta-tag"><span class="editorial-serif">STATUS:</span> <span class="tag-data">ACTIVE <span
+                    class="data-stream">36.7538° N</span></span></span>
+              <span class="meta-tag"><span class="editorial-serif">ORIGIN:</span> <span class="tag-data">NORTH_AFRICA
+                  <span class="data-stream">SYSTEM_OK</span></span></span>
+            </div>
+            <div class="founder-img-wrap parallax-layer" data-parallax="0.02">
+              <div class="grain-overlay"></div>
+              <div class="hud-bracket top-left"></div>
+              <div class="hud-bracket top-right"></div>
+              <div class="hud-bracket bottom-left"></div>
+              <div class="hud-bracket bottom-right"></div>
+              <div class="blueprint-coord bp-top-left">[X:45.3 Y:12.1]</div>
+              <div class="blueprint-coord bp-bottom-right">[SYS:ONLINE]</div>
+              <div class="portrait-scan-line"></div>
+              <img src="portrait-01.jpg" alt="Owner 01" class="founder-img grayscale-filter base-img"
+                style="filter: grayscale(100%) contrast(140%);">
+              <img src="portrait-01.jpg" alt="Owner 01 Color" class="founder-img color-img">
+            </div>
+            <!-- IDE Code Card: Owner 01 -->
+            <div class="ide-card founder-code-snippet parallax-layer" data-parallax="0.12" id="snippet01">
+              <div class="ide-topbar">
+                <span class="ide-dot dot-red"></span>
+                <span class="ide-dot dot-yellow"></span>
+                <span class="ide-dot dot-green"></span>
+                <span class="ide-filename">CORE_ENGINE.sys</span>
+                <span class="ide-system-light"><span class="pulsating-dot"></span></span>
+              </div>
+              <div class="ide-body">
+                <div class="ide-scan-line"></div>
+                <div class="scan-texture"></div>
+                <div class="ide-code-lines">
+                  <div class="ide-line"><span class="ln">01</span><span class="kw">const</span> <span
+                      class="var">ARCHITECT_01</span> <span class="sym">=</span> {</div>
+                  <div class="ide-line"><span class="ln">02</span>&nbsp;&nbsp;<span class="prop">role</span><span
+                      class="sym">:</span> <span class="str">'Visionary'</span><span class="sym">,</span></div>
+                  <div class="ide-line"><span class="ln">03</span>&nbsp;&nbsp;<span class="prop">status</span><span
+                      class="sym">:</span> <span class="str">'Active'</span><span class="sym">,</span></div>
+                  <div class="ide-line"><span class="ln">04</span>&nbsp;&nbsp;<span class="prop">origin</span><span
+                      class="sym">:</span> <span class="str">'DZ'</span><span class="sym">,</span></div>
+                  <div class="ide-line"><span class="ln">05</span>&nbsp;&nbsp;<span class="prop">node</span><span
+                      class="sym">:</span> <span class="str">'PROD_01'</span></div>
+                  <div class="ide-line"><span class="ln">06</span><span class="sym">};</span><span
+                      class="typing-cursor"></span></div>
+                </div>
+                <div class="cpu-waveform">
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                </div>
+                <div class="live-terminal" id="terminal-01"></div>
+              </div>
+            </div>
+            <p class="founder-role scramble-text">LEAD VISIONARY</p>
+          </div>
+
+          <!-- Manifesto (Bridging Desktop, Middle Mobile) -->
+          <div class="founders-manifesto gs-reveal">
+            <div class="manifesto-symbol tech-element">{ =&gt;</div>
+            <p class="manifesto-quote">"Bridging the ancestral dunes of the Sahara with the brutalist concrete of
+              tomorrow. This is our culture. This is DZ PALM."</p>
+            <div class="manifesto-symbol tech-element">&lt;/&gt; }</div>
+          </div>
+
+          <div class="founder-profile profile-right gs-profile-slide-right">
+            <h2 class="founder-name magnetic-item founder-scramble parallax-layer" data-parallax="-0.05"
+              data-scramble="OWNER 02">OWNER 02</h2>
+            <div class="portrait-meta-tags tag-right">
+              <span class="meta-tag"><span class="editorial-serif">FNDR_ID:</span> <span class="tag-data">002 <span
+                    class="data-stream">010010110</span></span></span>
+              <span class="meta-tag"><span class="editorial-serif">VISION:</span> <span class="tag-data">GLOBAL <span
+                    class="data-stream">SYNC_ACTIVE</span></span></span>
+              <span class="meta-tag"><span class="editorial-serif">STATUS:</span> <span class="tag-data">ONLINE <span
+                    class="data-stream">NODE_02</span></span></span>
+            </div>
+            <div class="founder-img-wrap parallax-layer" data-parallax="0.02">
+              <div class="grain-overlay"></div>
+              <div class="hud-bracket top-left"></div>
+              <div class="hud-bracket top-right"></div>
+              <div class="hud-bracket bottom-left"></div>
+              <div class="hud-bracket bottom-right"></div>
+              <div class="blueprint-coord bp-top-left">[X:90.1 Y:22.4]</div>
+              <div class="blueprint-coord bp-bottom-right">[SYS:LINKED]</div>
+              <div class="portrait-scan-line"></div>
+              <img src="portrait-02.jpg" alt="Owner 02" class="founder-img grayscale-filter base-img"
+                style="filter: grayscale(100%) contrast(140%);">
+              <img src="portrait-02.jpg" alt="Owner 02 Color" class="founder-img color-img">
+            </div>
+            <!-- IDE Code Card: Owner 02 -->
+            <div class="ide-card founder-code-snippet parallax-layer" data-parallax="-0.15" id="snippet02">
+              <div class="ide-topbar">
+                <span class="ide-dot dot-red"></span>
+                <span class="ide-dot dot-yellow"></span>
+                <span class="ide-dot dot-green"></span>
+                <span class="ide-filename">GLOBAL_VISION.sys</span>
+                <span class="ide-system-light"><span class="pulsating-dot"></span></span>
+              </div>
+              <div class="ide-body">
+                <div class="ide-scan-line"></div>
+                <div class="scan-texture"></div>
+                <div class="ide-code-lines">
+                  <div class="ide-line"><span class="ln">01</span><span class="kw">export</span> <span
+                      class="kw">const</span> <span class="var">DIRECTOR_02</span> <span class="sym">=</span> {</div>
+                  <div class="ide-line"><span class="ln">02</span>&nbsp;&nbsp;<span class="prop">focus</span><span
+                      class="sym">:</span> <span class="str">'Global Strategy'</span><span class="sym">,</span></div>
+                  <div class="ide-line"><span class="ln">03</span>&nbsp;&nbsp;<span class="prop">reach</span><span
+                      class="sym">:</span> <span class="str">'Worldwide'</span><span class="sym">,</span></div>
+                  <div class="ide-line"><span class="ln">04</span>&nbsp;&nbsp;<span class="prop">node</span><span
+                      class="sym">:</span> <span class="str">'DZ_02'</span><span class="sym">,</span></div>
+                  <div class="ide-line"><span class="ln">05</span>&nbsp;&nbsp;<span class="comment">// init system boot
+                      sequence</span></div>
+                  <div class="ide-line"><span class="ln">06</span><span class="sym">};</span><span
+                      class="typing-cursor"></span></div>
+                </div>
+                <div class="cpu-waveform">
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                  <div class="cpu-bar"></div>
+                </div>
+                <div class="live-terminal" id="terminal-02"></div>
+              </div>
+            </div>
+            <p class="founder-role scramble-text">CREATIVE DIRECTOR</p>
+          </div>
+
+        </div>
+
+        <!-- Section vertical text corners -->
+        <div class="section-vertical-text left-vertical tech-element">BUILD_ID: PROD_2026.04</div>
+        <div class="section-vertical-text right-vertical tech-element">LATENCY: 0.02ms</div>
+
+        <!-- Section end comment -->
+        <div class="section-end-comment tech-element">// [ END SECTION: DUUMVIRATE ] — dz_palm.core v1.0.24</div>
+
+      </section>
+
+      <!-- ============================================================
+           SERVICES SECTION
+           ============================================================ -->
+      <section class="services-section section-padding" id="services" aria-label="Services">
+
+        <!-- Atmospheric overlays -->
+        <div class="services-grain" aria-hidden="true"></div>
+        <div class="services-scanlines" aria-hidden="true"></div>
+
+        <!-- Decorative background code layer -->
+        <div class="bg-code-layer code-font tech-element" aria-hidden="true"
+          style="top: 8%; left: 3%; text-align: left; font-size: clamp(0.55rem, 1.1vw, 0.85rem);">// MODULE_REGISTRY: DZ_PALM.SERVICES<br />import { deliver } from '@dz/core';<br />const scope = 'GLOBAL';<br />deliver(scope);</div>
+        <div class="bg-code-layer code-font tech-element" aria-hidden="true"
+          style="bottom: 10%; right: 3%; text-align: right; font-size: clamp(0.55rem, 1.1vw, 0.85rem);">[WARNING] high aesthetic load detected<br />// PAYLOAD: MAXIMUM<br />assert(quality === Infinity);<br />// v1.0.24 — PROD</div>
+
+        <!-- Section HUD corners -->
+        <div class="hud-coords hud-top-right tech-element" style="position:absolute;">MODULE_COUNT: 04</div>
+        <div class="section-vertical-text left-vertical tech-element">STACK: DZ.PALM.SERVICES</div>
+        <div class="section-vertical-text right-vertical tech-element">BUILD: PROD_2026.07</div>
+
+        <!-- Section Header -->
+        <div class="services-header">
+          <div class="services-label-row">
+            <span class="services-eyebrow tech-element">// SECTION_03 — CAPABILITY_MATRIX</span>
+          </div>
+          <h2 class="services-headline">
+            <span class="services-headline-solid">SERV</span><span class="services-headline-outline">ICES_</span><span class="services-blink-cursor" aria-hidden="true"></span>
+          </h2>
+          <p class="services-subhead">&gt; MODULES LOADED: 04 &nbsp;|&nbsp; STATUS: OPERATIONAL &nbsp;|&nbsp; NODE: ALGIERS_GLOBAL</p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="services-grid">
+
+          <!-- Card 01: Web Development & Design -->
+          <div class="svc-card gs-reveal" id="svc-01">
+            <div class="ide-topbar">
+              <span class="ide-dot dot-red"></span>
+              <span class="ide-dot dot-yellow"></span>
+              <span class="ide-dot dot-green"></span>
+              <span class="ide-filename">WEB_DEV.sys</span>
+              <span class="ide-system-light"><span class="pulsating-dot"></span></span>
+            </div>
+            <div class="svc-card-body">
+              <div class="ide-scan-line"></div>
+              <div class="scan-texture"></div>
+              <div class="svc-index-tag">01</div>
+              <h3 class="svc-title">WEB DEVELOPMENT<br />&amp; DESIGN</h3>
+              <div class="svc-status-line">&gt; STATUS: <span class="svc-status-active">ACTIVE</span></div>
+              <p class="svc-desc">Full custom builds — React, Next.js, responsive architecture, and obsessive performance at every layer.</p>
+              <div class="svc-tags">
+                <span class="svc-tag">[REACT]</span>
+                <span class="svc-tag">[NEXT.JS]</span>
+                <span class="svc-tag">[PERF++]</span>
+              </div>
+              <a href="#contact" class="svc-cta magnetic-item haptic-btn" aria-label="Get Web Development service">
+                <span class="svc-cta-fill"></span>
+                <span class="svc-cta-label"><span class="code-symbol">{</span> INITIATE_PROJECT <span class="code-symbol">}</span></span>
+                <span class="svc-cta-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 02: SEO -->
+          <div class="svc-card gs-reveal" id="svc-02">
+            <div class="ide-topbar">
+              <span class="ide-dot dot-red"></span>
+              <span class="ide-dot dot-yellow"></span>
+              <span class="ide-dot dot-green"></span>
+              <span class="ide-filename">SEO_ENGINE.sys</span>
+              <span class="ide-system-light"><span class="pulsating-dot"></span></span>
+            </div>
+            <div class="svc-card-body">
+              <div class="ide-scan-line"></div>
+              <div class="scan-texture"></div>
+              <div class="svc-index-tag">02</div>
+              <h3 class="svc-title">SEARCH ENGINE<br />OPTIMIZATION</h3>
+              <div class="svc-status-line">&gt; STATUS: <span class="svc-status-active">ACTIVE</span></div>
+              <p class="svc-desc">Technical audits, structured data, content velocity — engineered to rank, built to convert.</p>
+              <div class="svc-tags">
+                <span class="svc-tag">[TECHNICAL]</span>
+                <span class="svc-tag">[CONTENT]</span>
+                <span class="svc-tag">[RANK↑]</span>
+              </div>
+              <a href="#contact" class="svc-cta magnetic-item haptic-btn" aria-label="Get SEO service">
+                <span class="svc-cta-fill"></span>
+                <span class="svc-cta-label"><span class="code-symbol">{</span> INITIATE_PROJECT <span class="code-symbol">}</span></span>
+                <span class="svc-cta-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 03: Chatbot Integration -->
+          <div class="svc-card gs-reveal" id="svc-03">
+            <div class="ide-topbar">
+              <span class="ide-dot dot-red"></span>
+              <span class="ide-dot dot-yellow"></span>
+              <span class="ide-dot dot-green"></span>
+              <span class="ide-filename">CHATBOT_CORE.sys</span>
+              <span class="ide-system-light"><span class="pulsating-dot"></span></span>
+            </div>
+            <div class="svc-card-body">
+              <div class="ide-scan-line"></div>
+              <div class="scan-texture"></div>
+              <div class="svc-index-tag">03</div>
+              <h3 class="svc-title">CHATBOT<br />INTEGRATION</h3>
+              <div class="svc-status-line">&gt; STATUS: <span class="svc-status-active">ACTIVE</span></div>
+              <p class="svc-desc">AI-powered support and sales bots embedded directly into your client-facing infrastructure.</p>
+              <div class="svc-tags">
+                <span class="svc-tag">[AI]</span>
+                <span class="svc-tag">[SUPPORT]</span>
+                <span class="svc-tag">[SALES↑]</span>
+              </div>
+              <a href="#contact" class="svc-cta magnetic-item haptic-btn" aria-label="Get Chatbot Integration service">
+                <span class="svc-cta-fill"></span>
+                <span class="svc-cta-label"><span class="code-symbol">{</span> INITIATE_PROJECT <span class="code-symbol">}</span></span>
+                <span class="svc-cta-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 04: AI Workflows & Automations — LOCKED -->
+          <div class="svc-card svc-card--locked gs-reveal" id="svc-04" aria-label="AI Workflows — Coming Soon">
+            <div class="ide-topbar ide-topbar--locked">
+              <span class="ide-dot dot-red"></span>
+              <span class="ide-dot dot-yellow"></span>
+              <span class="ide-dot dot-green" style="opacity:0.3;"></span>
+              <span class="ide-filename" style="opacity:0.5;">AI_WORKFLOWS.sys</span>
+              <span class="svc-locked-tag" aria-hidden="true">[LOCKED]</span>
+              <span class="ide-system-light" style="opacity:0.3;"><span class="pulsating-dot"></span></span>
+            </div>
+            <div class="svc-card-body svc-card-body--locked">
+              <div class="svc-locked-scanlines" aria-hidden="true"></div>
+              <div class="svc-index-tag svc-index-tag--locked">04</div>
+              <h3 class="svc-title svc-title--locked">AI WORKFLOWS<br />&amp; AUTOMATIONS</h3>
+              <div class="svc-status-line">&gt; STATUS: <span class="svc-status-compiling">COMPILING...</span></div>
+              <p class="svc-desc svc-desc--locked">Next-generation autonomous workflows and process automations, currently in deep compilation.</p>
+              <div class="svc-tags">
+                <span class="svc-tag svc-tag--locked">[AI_WORKFLOWS]</span>
+                <span class="svc-tag svc-tag--locked">[AUTOMATION]</span>
+              </div>
+              <div class="svc-coming-soon" aria-label="Coming Soon">
+                <span class="svc-padlock" aria-hidden="true">🔒</span>
+                <span class="svc-coming-text">COMING_SOON</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /services-grid -->
+
+        <!-- Section end comment -->
+        <div class="section-end-comment tech-element">// [ END SECTION: SERVICES ] — dz_palm.core v1.0.24</div>
+
+      </section>
+
+      <section class="pricing-preview-section section-padding" id="pricing-preview" aria-label="Pricing Preview">
+        <div class="pricing-preview-grain" aria-hidden="true"></div>
+        <div class="pricing-preview-scanlines" aria-hidden="true"></div>
+
+        <div class="pricing-preview-card pricing-container">
+          <!-- Ambient Green Matrix $ Rain Canvas Layer (FIX 2) -->
+          <canvas id="teaserMatrixCanvas" class="teaser-matrix-canvas" aria-hidden="true"></canvas>
+          <div class="pricing-preview-scrim" aria-hidden="true"></div>
+
+          <div class="pricing-preview-content" style="position: relative; z-index: 3;">
+            <div class="pricing-eyebrow-row" style="justify-content: center; margin-bottom: var(--space-s);">
+              <span class="pricing-eyebrow tech-element">// SECTION_04 — PRICE_MATRIX</span>
+            </div>
+
+            <h2 class="pricing-headline" style="justify-content: center; font-size: clamp(3rem, 8vw, 6.5rem); margin-bottom: var(--space-m);">
+              <span class="pricing-hl-solid">PRICING_</span><span class="pricing-blink-cur" aria-hidden="true"></span>
+            </h2>
+
+            <p class="pricing-subhead" style="margin-bottom: var(--space-l); color: rgba(244, 241, 234, 0.45); text-align: center;">&gt; LOADED BASE CONFIGURATIONS FOR QUICK DEPLOYMENT</p>
+
+            <!-- Starting price anchors as terminal tags -->
+            <div class="pricing-preview-chips">
+              <div class="svc-tag pricing-preview-chip" data-chip-index="0">
+                [ SEO: FROM $250 ]
+              </div>
+              <div class="svc-tag pricing-preview-chip" data-chip-index="1">
+                [ CHATBOT: FROM $400 ]
+              </div>
+              <div class="svc-tag pricing-preview-chip" data-chip-index="2">
+                [ WEBSITE: FROM $300 ]
+              </div>
+            </div>
+
+            <!-- Link to dedicated standalone /pricing page -->
+            <div style="display: flex; justify-content: center; margin-top: var(--space-xl);">
+              <a href="/pricing/" class="calc-cta pricing-preview-cta magnetic-item haptic-btn" aria-label="View full pricing configurator">
+                <span class="svc-cta-fill"></span>
+                <span class="calc-cta-label"><span class="code-symbol">{</span> VIEW_FULL_PRICING <span>→</span> <span class="code-symbol">}</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VELOCITY MARQUEE DIVIDER -->
+      <section class="marquee-divider" aria-hidden="true">
+        <div class="marquee-wrapper">
+          <div class="marquee-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+              alt="JavaScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+              alt="TypeScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
+              alt="Next.js" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
+              alt="Three.js" />
+          </div>
+          <div class="marquee-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+              alt="JavaScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+              alt="TypeScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
+              alt="Next.js" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
+              alt="Three.js" />
+          </div>
+          <div class="marquee-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+              alt="JavaScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+              alt="TypeScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
+              alt="Next.js" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
+              alt="Three.js" />
+          </div>
+          <div class="marquee-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+              alt="JavaScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+              alt="TypeScript" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
+              alt="Next.js" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
+              alt="Three.js" />
+          </div>
+        </div>
+      </section>
+
+      <!-- FULLSCREEN VERTICAL SHOWCASE -->
+      <section class="work-section" id="work">
+
+        <!-- Section-wide atmospheric overlays -->
+        <div class="showcase-grain" aria-hidden="true"></div>
+        <div class="showcase-scanlines" aria-hidden="true"></div>
+
+        <!-- Fixed Progress Indicator (Enhanced) -->
+        <div class="project-indicator" id="projectIndicator" aria-live="polite">
+          <span class="indicator-ghost" id="indicatorGhost" aria-hidden="true">01</span>
+          <span class="indicator-current" id="indicatorCurrent">01</span>
+          <span class="indicator-sep">/</span>
+          <span class="indicator-total">04</span>
+        </div>
+
+        <!-- Fixed side labels -->
+        <div class="showcase-side-label left" aria-hidden="true">SELECTED_WORKS — DZ.PALM</div>
+        <div class="showcase-side-label right" aria-hidden="true">SCROLL_TO_EXPLORE ↓</div>
+
+        <!-- Showcase Panels Container -->
+        <div class="showcase-panels" id="showcasePanels">
+
+          <!-- Panel 01: Self-Care DZ -->
+          <div class="fs-panel" data-index="1" data-color="#2D1B22" data-glow="233,175,175"
+            data-url="https://self-care-dz.netlify.app/">
+            <div class="panel-bg"></div>
+            <div class="panel-spotlight" aria-hidden="true"></div>
+            <!-- HUD Corners -->
+            <div class="panel-hud tl" aria-hidden="true">[PROJECT_ID: DZ_ARCHIVE]</div>
+            <div class="panel-hud tr" aria-hidden="true">[SECTOR: PREMIUM_LAB]</div>
+            <div class="panel-hud bl" aria-hidden="true">[SIGNAL: STABLE // SYNC: ACTIVE]</div>
+            <div class="panel-hud br" aria-hidden="true">[STACK: GSAP.WEBGL.NEXT]</div>
+            <div class="panel-content">
+              <h2 class="panel-title" aria-label="Self Care DZ">
+                <span class="title-line"><span class="title-word">SELF</span></span>
+                <span class="title-line"><span class="title-word">CARE</span></span>
+                <span class="title-line"><span class="title-word title-outline">DZ</span></span>
+              </h2>
+
+              <!-- Clean Background Negative Space Technical Labels -->
+              <div class="technical-label label-left">TYPE: <span class="orange-bracket">[</span>ORGANIC_WELLNESS<span
+                  class="orange-bracket">]</span></div>
+              <div class="technical-label label-right">BUILD: <span class="orange-bracket">[</span>V1.0.26<span
+                  class="orange-bracket">]</span></div>
+
+              <div class="panel-frame-wrapper">
+                <div class="panel-frame tilt-frame viewfinder" data-index="1">
+                  <div class="panel-canvas-container" id="canvas-p1">
+                    <img class="cinematic-image" src="public/assets/p1.jpg" alt="Self Care DZ" />
+                    <div class="material-scanner"></div>
+                    <div class="hud-overlay">
+                      <span>[ RESOLUTION: 4K ]</span>
+                      <span>[ SYSTEM_LINK: ACTIVE ]</span>
+                      <span>[ SCAN_ID: DZ_001 ]</span>
+                    </div>
+                  </div>
+                  <div class="frame-hud top-left">FILE_DZ_001</div>
+                  <div class="frame-hud top-right">SYSTEM: LIVE</div>
+                  <div class="vf-bracket vf-tl"></div>
+                  <div class="vf-bracket vf-tr"></div>
+                  <div class="vf-bracket vf-bl"></div>
+                  <div class="vf-bracket vf-br"></div>
+                  <a href="https://self-care-dz.netlify.app/" target="_blank" rel="noopener"
+                    class="explore-btn magnetic-item" aria-label="Explore Self-Care DZ">
+                    <span class="explore-fill"></span>
+                    <span class="explore-label">EXPLORE_SYSTEM</span>
+                    <span class="explore-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="panel-meta">
+                <span class="panel-tech">3D DESIGN + E-COMMERCE</span>
+                <span class="panel-year">2026</span>
+                <span class="panel-type">Organic Wellness</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 02: Palais Atlas -->
+          <div class="fs-panel" data-index="2" data-color="#0A1410" data-glow="24,38,31"
+            data-url="https://palais-atlas-hotel.netlify.app/">
+            <div class="panel-bg"></div>
+            <div class="panel-spotlight" aria-hidden="true"></div>
+            <div class="panel-hud tl" aria-hidden="true">[PROJECT_ID: DZ_ARCHIVE]</div>
+            <div class="panel-hud tr" aria-hidden="true">[SECTOR: PREMIUM_LAB]</div>
+            <div class="panel-hud bl" aria-hidden="true">[SIGNAL: STABLE // SYNC: ACTIVE]</div>
+            <div class="panel-hud br" aria-hidden="true">[STACK: GSAP.WEBGL.NEXT]</div>
+            <div class="panel-content">
+              <h2 class="panel-title" aria-label="Palais Atlas">
+                <span class="title-line"><span class="title-word">PALAIS</span></span>
+                <span class="title-line"><span class="title-word title-outline">ATLAS</span></span>
+              </h2>
+
+              <!-- Clean Background Negative Space Technical Labels -->
+              <div class="technical-label label-left">TYPE: <span class="orange-bracket">[</span>LUXURY_HOSPITALITY<span
+                  class="orange-bracket">]</span></div>
+              <div class="technical-label label-right">BUILD: <span class="orange-bracket">[</span>V2.1.04<span
+                  class="orange-bracket">]</span></div>
+
+              <div class="panel-frame-wrapper">
+                <div class="panel-frame tilt-frame viewfinder" data-index="2">
+                  <div class="panel-canvas-container" id="canvas-p2">
+                    <img class="cinematic-image" src="public/assets/p2.jpg" alt="Palais Atlas" />
+                    <div class="material-scanner"></div>
+                    <div class="hud-overlay">
+                      <span>[ RESOLUTION: 4K ]</span>
+                      <span>[ SYSTEM_LINK: ACTIVE ]</span>
+                      <span>[ SCAN_ID: DZ_002 ]</span>
+                    </div>
+                  </div>
+                  <div class="frame-hud top-left">FILE_DZ_002</div>
+                  <div class="frame-hud top-right">SYSTEM: LIVE</div>
+                  <div class="vf-bracket vf-tl"></div>
+                  <div class="vf-bracket vf-tr"></div>
+                  <div class="vf-bracket vf-bl"></div>
+                  <div class="vf-bracket vf-br"></div>
+                  <a href="https://palais-atlas-hotel.netlify.app/" target="_blank" rel="noopener"
+                    class="explore-btn magnetic-item" aria-label="Explore Palais Atlas">
+                    <span class="explore-fill"></span>
+                    <span class="explore-label">EXPLORE_SYSTEM</span>
+                    <span class="explore-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="panel-meta">
+                <span class="panel-tech">REACT + NEXT.JS</span>
+                <span class="panel-year">2026</span>
+                <span class="panel-type">Luxury Hospitality</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 03: Brew & Bliss -->
+          <div class="fs-panel" data-index="3" data-color="#2D1C1B" data-glow="195,82,55"
+            data-url="https://cofestore.netlify.app/">
+            <div class="panel-bg"></div>
+            <div class="panel-spotlight" aria-hidden="true"></div>
+            <div class="panel-hud tl" aria-hidden="true">[PROJECT_ID: DZ_ARCHIVE]</div>
+            <div class="panel-hud tr" aria-hidden="true">[SECTOR: PREMIUM_LAB]</div>
+            <div class="panel-hud bl" aria-hidden="true">[SIGNAL: STABLE // SYNC: ACTIVE]</div>
+            <div class="panel-hud br" aria-hidden="true">[STACK: GSAP.WEBGL.NEXT]</div>
+            <div class="panel-content">
+              <h2 class="panel-title" aria-label="Brew & Bliss">
+                <span class="title-line"><span class="title-word">BREW</span></span>
+                <span class="title-line"><span class="title-word title-outline">& BLISS</span></span>
+              </h2>
+
+              <!-- Clean Background Negative Space Technical Labels -->
+              <div class="technical-label label-left">TYPE: <span class="orange-bracket">[</span>COFFEE_EXPERIENCE<span
+                  class="orange-bracket">]</span></div>
+              <div class="technical-label label-right">BUILD: <span class="orange-bracket">[</span>V3.0.12<span
+                  class="orange-bracket">]</span></div>
+
+              <div class="panel-frame-wrapper">
+                <div class="panel-frame tilt-frame viewfinder" data-index="3">
+                  <div class="panel-canvas-container" id="canvas-p3">
+                    <img class="cinematic-image" src="public/assets/p3.jpg" alt="Brew & Bliss" />
+                    <div class="material-scanner"></div>
+                    <div class="hud-overlay">
+                      <span>[ RESOLUTION: 4K ]</span>
+                      <span>[ SYSTEM_LINK: ACTIVE ]</span>
+                      <span>[ SCAN_ID: DZ_003 ]</span>
+                    </div>
+                  </div>
+                  <div class="frame-hud top-left">FILE_DZ_003</div>
+                  <div class="frame-hud top-right">SYSTEM: LIVE</div>
+                  <div class="vf-bracket vf-tl"></div>
+                  <div class="vf-bracket vf-tr"></div>
+                  <div class="vf-bracket vf-bl"></div>
+                  <div class="vf-bracket vf-br"></div>
+                  <a href="https://cofestore.netlify.app/" target="_blank" rel="noopener"
+                    class="explore-btn magnetic-item" aria-label="Explore Brew & Bliss">
+                    <span class="explore-fill"></span>
+                    <span class="explore-label">EXPLORE_SYSTEM</span>
+                    <span class="explore-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="panel-meta">
+                <span class="panel-tech">REACT + SHADERS</span>
+                <span class="panel-year">2026</span>
+                <span class="panel-type">Coffee Experience</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 04: Regency Watch -->
+          <div class="fs-panel" data-index="4" data-color="#120E08" data-glow="212,175,55"
+            data-url="https://regency-watch-store.netlify.app/">
+            <div class="panel-bg"></div>
+            <div class="panel-spotlight" aria-hidden="true"></div>
+            <div class="panel-hud tl" aria-hidden="true">[PROJECT_ID: DZ_ARCHIVE]</div>
+            <div class="panel-hud tr" aria-hidden="true">[SECTOR: PREMIUM_LAB]</div>
+            <div class="panel-hud bl" aria-hidden="true">[SIGNAL: STABLE // SYNC: ACTIVE]</div>
+            <div class="panel-hud br" aria-hidden="true">[STACK: GSAP.WEBGL.NEXT]</div>
+            <div class="panel-content">
+              <h2 class="panel-title" aria-label="Regency Watch">
+                <span class="title-line"><span class="title-word">REGENCY</span></span>
+                <span class="title-line"><span class="title-word title-outline">WATCH</span></span>
+              </h2>
+
+              <!-- Clean Background Negative Space Technical Labels -->
+              <div class="technical-label label-left">TYPE: <span class="orange-bracket">[</span>HIGH_END_HOROLOGY<span
+                  class="orange-bracket">]</span></div>
+              <div class="technical-label label-right">BUILD: <span class="orange-bracket">[</span>V4.5.80<span
+                  class="orange-bracket">]</span></div>
+
+              <div class="panel-frame-wrapper">
+                <div class="panel-frame tilt-frame viewfinder" data-index="4">
+                  <div class="panel-canvas-container" id="canvas-p4">
+                    <img class="cinematic-image" src="public/assets/p4.jpg" alt="Regency Watch" />
+                    <div class="material-scanner"></div>
+                    <div class="hud-overlay">
+                      <span>[ RESOLUTION: 4K ]</span>
+                      <span>[ SYSTEM_LINK: ACTIVE ]</span>
+                      <span>[ SCAN_ID: DZ_004 ]</span>
+                    </div>
+                  </div>
+                  <div class="frame-hud top-left">FILE_DZ_004</div>
+                  <div class="frame-hud top-right">SYSTEM: LIVE</div>
+                  <div class="vf-bracket vf-tl"></div>
+                  <div class="vf-bracket vf-tr"></div>
+                  <div class="vf-bracket vf-bl"></div>
+                  <div class="vf-bracket vf-br"></div>
+                  <a href="https://regency-watch-store.netlify.app/" target="_blank" rel="noopener"
+                    class="explore-btn magnetic-item" aria-label="Explore Regency Watch">
+                    <span class="explore-fill"></span>
+                    <span class="explore-label">EXPLORE_SYSTEM</span>
+                    <span class="explore-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="panel-meta">
+                <span class="panel-tech">WEBGL + REACT</span>
+                <span class="panel-year">2025</span>
+                <span class="panel-type">High-End Horology</span>
+              </div>
+            </div>
+          </div>
+
+      </section>
+
+      <!-- CONTACT / CONNECTION SECTION -->
+      <section class="site-footer snap-item" id="contact" data-bg-color="#0a1410">
+        <!-- Grainy overlay specific to the section -->
+        <div class="contact-grain"></div>
+
+        <div class="contact-container">
+          <div class="contact-grid">
+
+            <!-- Left Panel: Hero Headline & Minimalist Technical Form -->
+            <div class="contact-left-panel">
+              <!-- Elegant Airy Headline -->
+              <h2 class="connection-headline" aria-label="SYSTEM_INITIATE">
+                <span class="headline-line">SYSTEM_</span>
+                <span class="headline-line text-outline">INITIATE</span>
+              </h2>
+
+              <!-- Outlined Transmission Success Panel (Initially Hidden) -->
+              <div class="transmission-success" id="transmissionSuccess" style="display: none;">
+                <h3 class="success-title">TRANSMISSION_<br />SUCCESSFUL</h3>
+                <p class="success-meta">DATA_STREAM: SECURE // CONNECTIVITY: ONLINE</p>
+                <div class="success-graphic" aria-hidden="true">
+                  <div class="pulse-ring"></div>
+                  <div class="pulse-ring-slow"></div>
+                  <div class="success-indicator-dot"></div>
+                </div>
+              </div>
+
+              <!-- Minimalist Technical Form -->
+              <form class="connection-form" id="connectionForm" autocomplete="off">
+                <!-- Sleek Sync Meter HUD on the Form's Far Right Edge -->
+                <div class="sync-meter-hud" aria-hidden="true">
+                  <div class="sync-meter-track">
+                    <div class="sync-meter-fill" id="syncMeterFill"></div>
+                  </div>
+                  <div class="sync-meter-readout" id="syncMeterReadout">SYNC: 00%</div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="formName" class="form-label">PARTNER_ID:</label>
+                    <span class="sync-status">SYNCING</span>
+                  </div>
+                  <input type="text" id="formName" name="name" class="form-input" placeholder="[ ENTER YOUR NAME ]"
+                    required />
+                  <div class="form-underline"></div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="formEmail" class="form-label">COMMS_PROTOCOL:</label>
+                    <span class="sync-status">SYNCING</span>
+                  </div>
+                  <input type="email" id="formEmail" name="email" class="form-input"
+                    placeholder="[ ENTER EMAIL ADDRESS ]" required />
+                  <div class="form-underline"></div>
+                </div>
+
+                <!-- Custom Interactive Clickable Selection Chips: DEPLOYMENT_TYPE -->
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label">DEPLOYMENT_TYPE:</label>
+                    <span class="sync-status">SYNCING</span>
+                  </div>
+                  <input type="hidden" id="formProjectType" name="project_type" value="" required />
+                  <div class="tech-chip-group" data-target="formProjectType">
+                    <button type="button" class="tech-chip" data-value="E-COMMERCE">[ E-COMMERCE ]</button>
+                    <button type="button" class="tech-chip" data-value="WEB_APP">[ WEB_APP ]</button>
+                    <button type="button" class="tech-chip" data-value="CREATIVE_PORTFOLIO">[ CREATIVE_PORTFOLIO
+                      ]</button>
+                    <button type="button" class="tech-chip" data-value="SAAS_PLATFORM">[ SAAS_PLATFORM ]</button>
+                  </div>
+                </div>
+
+                <!-- Custom Interactive Clickable Selection Chips: RESOURCE_ALLOCATION -->
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label">RESOURCE_ALLOCATION:</label>
+                    <span class="sync-status">SYNCING</span>
+                  </div>
+                  <input type="hidden" id="formBudget" name="budget" value="" required />
+                  <div class="tech-chip-group" data-target="formBudget">
+                    <button type="button" class="tech-chip" data-value="< $1,000">[ &lt; $1,000 ]</button>
+                    <button type="button" class="tech-chip" data-value="$1,000 - $5,000">[ $1,000 - $5,000 ]</button>
+                    <button type="button" class="tech-chip" data-value="$5,000+">[ $5,000+ ]</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="formMessage" class="form-label">ADDITIONAL_METADATA:</label>
+                    <span class="sync-status">SYNCING</span>
+                  </div>
+                  <textarea id="formMessage" name="message" class="form-input text-area"
+                    placeholder="[ ENTER OBSERVATIONS ]" required></textarea>
+                  <div class="form-underline"></div>
+                </div>
+
+                <!-- Send Button -->
+                <div class="btn-wrap">
+                  <button type="submit" class="send-btn magnetic-item" aria-label="Execute System Deployment">
+                    <span class="send-fill"></span>
+                    <span class="send-label">EXECUTE_DEPLOYMENT</span>
+                    <span class="send-arrow">↗</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Panel: Imposing Cinematic Sentinel Viewport Overlay -->
+            <div class="contact-right-panel">
+              <div class="sentinel-viewport-wrapper">
+                <!-- Large Elegant Faint Watermark Text -->
+                <div class="sentinel-watermark-text" aria-hidden="true">TRANSMITTING_TO_FUTURE</div>
+
+                <!-- 3D Canvas Viewport -->
+                <div class="robot-canvas-container" id="contactRobotCanvas"></div>
+
+                <!-- Sleek Overlay HUD Header -->
+                <div class="sentinel-hud-header">
+                  <span class="hud-protocol">// PROTOCOL: OASIS_SENTINEL_V2</span>
+                  <span class="hud-status">
+                    <span class="pulsating-green-dot"></span>
+                    <span class="status-text">SYSTEM_ONLINE</span>
+                  </span>
+                </div>
+
+                <!-- Sleek Overlay HUD Footer -->
+                <div class="sentinel-hud-footer">
+                  <div class="robot-hud-readout" id="robotHudReadout">// CORE_RESPONSE: STABLE</div>
+
+                  <div class="connection-side-hud">
+                    <a href="https://instagram.com/dz.palm" target="_blank" rel="noopener"
+                      class="social-tag magnetic-item">[LINK: @DZ.PALM]</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener"
+                      class="social-tag magnetic-item">[LINK: @DZ.PALM.NET]</a>
+                    <a href="https://behance.net" target="_blank" rel="noopener" class="social-tag magnetic-item">[LINK:
+                      @DZPALM.STUDIO]</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Footer Bar -->
+          <footer class="footer-bottom-bar">
+            <span class="copyright">/* © 2026 DZ PALM — ALGERIAN ROOTS // GLOBAL VISION */</span>
+            <span class="code-symbol tech-element" style="font-size: 10px; opacity: 0.3;">// SYSTEM_BOOT: OK //
+              PROD_NODE_99</span>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <!-- CLIENT ACCESS PORTAL MODAL -->
+  <div id="clientPortalModal" class="portal-modal-overlay">
+    <div class="ide-card portal-modal-card">
+      <div class="ide-topbar">
+        <span class="ide-dot dot-red" id="closePortalModal" style="cursor: pointer;"></span>
+        <span class="ide-dot dot-yellow"></span>
+        <span class="ide-dot dot-green"></span>
+        <span class="ide-filename">CLIENT_AUTH.sys</span>
+        <span class="ide-system-light"><span class="pulsating-dot"></span></span>
+      </div>
+      <div class="ide-body" style="padding: 30px 24px; position: relative; font-family: var(--font-mono), monospace;">
+        <div class="ide-scan-line"></div>
+        <div class="scan-texture"></div>
+        
+        <form id="portalAuthForm" style="display: flex; flex-direction: column; gap: 20px; margin: 0;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label for="portalAccessCode" style="color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 1px;">&gt; ENTER ACCESS CODE_</label>
+            <input 
+              type="text" 
+              id="portalAccessCode" 
+              placeholder="XXXX-XXXX" 
+              required
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="9"
+              style="background: rgba(0,0,0,0.5); border: 1px solid rgba(255, 69, 0, 0.3); padding: 12px 16px; color: #fff; font-family: var(--font-mono), monospace; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; text-align: center; border-radius: 4px; outline: none; transition: border-color 0.3s, box-shadow 0.3s; box-sizing: border-box; width: 100%;"
+            />
+          </div>
+          
+          <button 
+            type="submit" 
+            id="portalSubmitBtn"
+            class="cta-brutalist"
+            style="background: white; color: black; border: 2px solid white; padding: 12px; font-family: var(--font-mono), monospace; font-weight: bold; cursor: pointer; text-align: center; width: 100%; transition: background 0.3s, color 0.3s;"
+          >
+            [ VERIFY → ]
+          </button>
+          
+          <!-- Terminal message output -->
+          <div id="portalTerminalMsg" style="min-height: 24px; font-size: 0.9rem; font-family: var(--font-mono), monospace; letter-spacing: 1px; margin-top: 4px;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.0/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

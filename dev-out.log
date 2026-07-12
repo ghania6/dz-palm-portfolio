@@ -1,0 +1,23 @@
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3099
+- Network:       http://172.25.32.1:3099
+- Environments: .env.local
+✓ Ready in 546ms
+
+ GET / 200 in 610ms (next.js: 288ms, application-code: 321ms)
+[portal/auth] isSupabaseConfigured(): true
+ POST /api/portal/auth 401 in 2.2s (next.js: 141ms, application-code: 2.1s)
+[portal/auth] isSupabaseConfigured(): true
+ POST /api/portal/auth 200 in 255ms (next.js: 3ms, application-code: 252ms)
+ GET /portal 200 in 193ms (next.js: 64ms, proxy.ts: 53ms, application-code: 76ms)
+ GET /api/portal/me 200 in 50ms (next.js: 42ms, application-code: 8ms)
+ GET /api/portal/meetings 200 in 252ms (next.js: 46ms, application-code: 207ms)
+ GET /api/portal/meetings 200 in 206ms (next.js: 6ms, application-code: 200ms)
+ GET /api/portal/notes 200 in 228ms (next.js: 64ms, application-code: 164ms)
+ GET /api/portal/notes 200 in 130ms (next.js: 8ms, application-code: 122ms)
+ GET /api/portal/screenshots 200 in 188ms (next.js: 55ms, application-code: 133ms)
+ GET /api/portal/screenshots 200 in 120ms (next.js: 3ms, application-code: 117ms)
+ GET /api/portal/meetings 200 in 117ms (next.js: 3ms, application-code: 113ms)
+ GET /api/portal/meetings 200 in 106ms (next.js: 3ms, application-code: 103ms)
+ GET / 200 in 82ms (next.js: 7ms, application-code: 75ms)
+ GET / 200 in 188ms (next.js: 49ms, application-code: 139ms)
